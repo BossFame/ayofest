@@ -1,0 +1,385 @@
+/* ==========================================================================
+   Ayọ̀Fest — Door Reveal & 3D Greeting Card Flip Animations
+   Lightweight CSS transforms & transitions with reduced-motion support.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Interactive Christmas Double Door
+   -------------------------------------------------------------------------- */
+.door-scene {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 3 / 3.85;
+  margin-block: 0.5rem;
+  perspective: 1400px;
+}
+
+.door-interior {
+  position: absolute;
+  inset: 14px 14px 0;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #FFF3CE 0%, #F8F5E9 65%, #EFEAD6 100%);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 156, 31, 0.35);
+}
+
+.door-glow-rays {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 156, 31, 0.48), rgba(255, 156, 31, 0) 68%);
+  opacity: 0;
+  transition: opacity 650ms ease 180ms;
+}
+
+.door-scene.is-open .door-glow-rays {
+  opacity: 1;
+}
+
+.door-interior-card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--brand-green-dark);
+  transform: scale(0.86);
+  opacity: 0;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 240ms, opacity 450ms ease 240ms;
+}
+
+.door-scene.is-open .door-interior-card {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.interior-star {
+  font-size: 2rem;
+  color: var(--brand-gold);
+}
+
+/* Architectural Frame */
+.door-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 16px 16px 0;
+  background: var(--brand-green-dark);
+  border-radius: 12px 12px 2px 2px;
+  border-bottom: 10px solid var(--ink);
+  box-shadow: 0 16px 36px rgba(31, 28, 24, 0.18);
+}
+
+/* Subtle Festive Lintel Accent (Red berries, Emerald leaves, Golden star) */
+.door-arch-accent {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.85rem;
+  background: var(--brand-green);
+  border: 2px solid var(--brand-cream);
+  border-radius: 999px;
+  z-index: 6;
+  box-shadow: 0 4px 12px rgba(31, 28, 24, 0.18);
+}
+
+.garland-leaf {
+  width: 14px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--brand-cream);
+  opacity: 0.7;
+}
+
+.garland-berry {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-red);
+}
+
+.garland-star {
+  color: var(--brand-gold);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* Interactive Double Doors */
+.door-trigger {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  perspective: 1200px;
+}
+
+.door-tap-label {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: min(84%, 20rem);
+  padding: 0.65rem 1rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(248, 245, 233, 0.5);
+  border-radius: 999px;
+  background: rgba(91, 4, 0, 0.38);
+  color: var(--brand-cream);
+  font-family: var(--font-display);
+  font-size: clamp(0.82rem, 2vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.door-trigger:hover .door-tap-label,
+.door-scene.is-open .door-tap-label {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
+.door-leaf {
+  position: relative;
+  height: 100%;
+  background: var(--brand-red);
+  border: 2px solid var(--brand-red-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 14px;
+  transition: transform 920ms cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: hidden;
+  box-shadow: inset 0 0 0 2px rgba(255, 156, 31, 0.18);
+}
+
+.door-leaf--left {
+  transform-origin: left center;
+  border-right-width: 1px;
+  border-radius: 4px 0 0 0;
+}
+
+.door-leaf--right {
+  transform-origin: right center;
+  border-left-width: 1px;
+  border-radius: 0 4px 0 0;
+}
+
+.door-panel {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+  border: 2px solid rgba(248, 245, 233, 0.28);
+  background: rgba(186, 5, 0, 0.45);
+}
+
+.door-panel--top {
+  height: 44%;
+}
+
+.door-panel--bottom {
+  height: 42%;
+}
+
+.door-knob {
+  position: absolute;
+  top: 52%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--brand-gold);
+  border: 2px solid #9D5A00;
+  transform: translateY(-50%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+}
+
+.door-knob--left {
+  right: 10px;
+}
+
+.door-knob--right {
+  left: 10px;
+}
+
+.door-trigger:hover .door-leaf--left,
+.door-trigger:focus-visible .door-leaf--left {
+  transform: rotateY(-12deg);
+}
+
+.door-trigger:hover .door-leaf--right,
+.door-trigger:focus-visible .door-leaf--right {
+  transform: rotateY(12deg);
+}
+
+/* Open state */
+.door-scene.is-open .door-leaf--left {
+  transform: rotateY(-108deg);
+}
+
+.door-scene.is-open .door-leaf--right {
+  transform: rotateY(108deg);
+}
+
+.door-scene.is-open .door-trigger {
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. 3D Greeting Card Flip (Perspective + Preserve-3D + Backface Hidden)
+   -------------------------------------------------------------------------- */
+.flip-perspective {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  perspective: 1500px;
+}
+
+.flip-card {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  position: relative;
+  perspective: 1500px;
+}
+
+.flip-card--mini {
+  max-width: 360px;
+}
+
+.flip-card--recipient {
+  max-width: 350px;
+  animation: cardReveal 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 900ms cubic-bezier(0.32, 0.08, 0.22, 1);
+  border-radius: var(--radius-md);
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card-strong);
+  background: #fff;
+}
+
+.flip-face--front {
+  z-index: 2;
+}
+
+.flip-face--back {
+  transform: rotateY(180deg);
+  background: var(--brand-cream);
+}
+
+/* Thin progress bar for 3-second automatic flip countdown */
+.autoflip-bar-wrap {
+  width: min(100%, 240px);
+  height: 4px;
+  background: var(--surface-sand);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.autoflip-bar-wrap.is-running {
+  opacity: 1;
+}
+
+.autoflip-bar {
+  width: 0%;
+  height: 100%;
+  background: var(--brand-green);
+}
+
+.autoflip-bar-wrap.is-running .autoflip-bar {
+  animation: autoFlipProgress var(--autoflip-ms, 3000ms) linear forwards;
+}
+
+/* Keyframes */
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes autoFlipProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view.is-active {
+  animation: viewFadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* --------------------------------------------------------------------------
+   3. Reduced Motion Support
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .flip-card-inner {
+    transition: none;
+  }
+
+  .door-leaf {
+    transition: none;
+  }
+}
